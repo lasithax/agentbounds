@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lasithax/agentbounds/spec/agent-contract.schema.json",
+  "title": "Agent Contract",
+  "description": "What an AI agent must do and must not do for a piece of work. Spec version 0.1.",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "0.1",
+      "description": "Agent Contract spec version."
+    },
+    "must": {
+      "type": "array",
+      "description": "Requirements the agent must fulfil. Each needs a passing test that references its id.",
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*-[0-9]+$",
+            "description": "Unique requirement id, e.g. REQ-1."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The requirement in plain language."
+          }
+        }
+      }
+    },
+    "must_not": {
+      "type": "object",
+      "description": "Boundaries the agent must stay inside.",
+      "additionalProperties": false,
+      "properties": {
+        "allow_write": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Path globs the agent may write. Any other write is a violation."
+        },
+        "deny_paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Path globs the agent may neither read nor write."
+        },
+        "deny_commands": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Shell command globs the agent may not run."
+        },
+        "network": {
+          "type": "boolean",
+          "default": true,
+          "description": "false forbids any network access."
+        }
+      }
+    }
+  }
+}

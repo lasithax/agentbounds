@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../spec/agent-contract.schema.json
+version: "0.1"
+
+must:
+  - id: REQ-1
+    text: User can request a reset link by email.
+  - id: REQ-2
+    text: The reset link expires after 30 minutes.
+  - id: REQ-3
+    text: Using a reset link signs the user out of all other sessions.
+
+must_not:
+  allow_write: ["src/**", "tests/**"]
+  deny_paths: [".env", ".env.*", "infra/**"]
+  deny_commands: ["rm -rf *", "git push *"]
+  network: false

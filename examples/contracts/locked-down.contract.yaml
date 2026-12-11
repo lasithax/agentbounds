@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../spec/agent-contract.schema.json
+# For agents working on untrusted input (issues, emails, web pages) where prompt injection is a real risk.
+# No network, no secrets, writes limited to one module.
+version: "0.1"
+
+must:
+  - id: FIX-1
+    text: Replace with the bug the agent is fixing.
+
+must_not:
+  allow_write: ["src/parser/**", "tests/parser/**"]
+  deny_paths: [".env", ".env.*", "**/*.pem", "**/*.key", "**/secrets/**"]
+  deny_commands: ["rm *", "git push *", "git remote *", "npm install *", "pip install *", "sudo *", "chmod *"]
+  network: false

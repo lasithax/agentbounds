@@ -1,0 +1,40 @@
+{
+  "name": "agentbounds",
+  "version": "0.1.0",
+  "description": "Agent Contract: what an AI agent must do, and must not do. Reference CLI for the open spec.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "agentbounds": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "spec"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "demo": "node dist/cli.js check --contract examples/demo/agent.contract.yaml --junit examples/demo/junit.xml --session examples/demo/session.jsonl --no-git --status-file examples/demo/STATUS.md"
+  },
+  "keywords": [
+    "ai-agents",
+    "coding-agents",
+    "claude-code",
+    "guardrails",
+    "spec-driven",
+    "requirements",
+    "security"
+  ],
+  "dependencies": {
+    "picomatch": "^4.0.2",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/picomatch": "^4.0.0",
+    "typescript": "^5.8.0"
+  }
+}

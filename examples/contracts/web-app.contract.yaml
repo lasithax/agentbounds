@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../spec/agent-contract.schema.json
+# A typical frontend + API web app. The agent works on features; it never touches deploys or secrets.
+version: "0.1"
+
+must:
+  - id: REQ-1
+    text: Replace with your first requirement.
+
+must_not:
+  allow_write: ["src/**", "tests/**", "public/**", "package.json", "package-lock.json"]
+  deny_paths: [".env", ".env.*", "**/*.pem", ".github/workflows/**", "infra/**"]
+  deny_commands: ["rm -rf *", "git push *", "npm publish*", "sudo *"]
+  network: true

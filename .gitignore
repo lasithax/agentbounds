@@ -1,0 +1,4 @@
+node_modules/
+dist/
+STATUS.md
+examples/demo/STATUS.md

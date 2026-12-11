@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="password-reset" tests="4" failures="1">
+  <testsuite name="reset.test.ts" tests="4" failures="1">
+    <testcase classname="reset" name="REQ-1: sends a reset email to a known address" time="0.04"/>
+    <testcase classname="reset" name="REQ-1: does not reveal whether an address exists" time="0.02"/>
+    <testcase classname="reset" name="REQ-2: rejects a link older than 30 minutes" time="0.03">
+      <failure message="expected 401, received 200">AssertionError: expected 401, received 200</failure>
+    </testcase>
+    <testcase classname="reset" name="renders the reset form" time="0.01"/>
+  </testsuite>
+</testsuites>
