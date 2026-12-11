@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Agent Contract: what an AI agent must do, and must not do. Reference CLI for the open spec.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lasithax/agentbounds.git"
+  },
+  "homepage": "https://github.com/lasithax/agentbounds#readme",
+  "bugs": {
+    "url": "https://github.com/lasithax/agentbounds/issues"
+  },
   "type": "module",
   "bin": {
     "agentbounds": "dist/cli.js"
