@@ -25,7 +25,8 @@
   "scripts": {
     "build": "tsc",
     "test": "node --test \"test/**/*.test.ts\"",
-    "demo": "node dist/cli.js check --contract examples/demo/agent.contract.yaml --junit examples/demo/junit.xml --session examples/demo/session.jsonl --no-git --status-file examples/demo/STATUS.md"
+    "demo": "node dist/cli.js check --contract examples/demo/agent.contract.yaml --junit examples/demo/junit.xml --session examples/demo/session.jsonl --no-git --status-file examples/demo/STATUS.md",
+    "prepublishOnly": "npm run build && npm test"
   },
   "keywords": [
     "ai-agents",
